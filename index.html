@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdSpot – Post Video, Poster & Banner Ads | Starting ₹49</title>
+  <meta name="description" content="India's simplest self-serve ad platform. Post your Video Ad, Poster Ad or Banner Ad in minutes. Pay via Google Pay, PhonePe or Paytm. Starting at just ₹49.">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     NAVBAR
+═══════════════════════════════ -->
+<nav class="navbar">
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">📢</div>
+    <div class="logo-text">Ad<span>Spot</span></div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a class="nav-link" onclick="showPage('home')"><i class="ri-home-4-line"></i> Home</a></li>
+    <li><a class="nav-link" onclick="scrollToAds()"><i class="ri-layout-masonry-line"></i> Browse Ads</a></li>
+    <li><a class="nav-link" onclick="scrollToPricing()"><i class="ri-price-tag-3-line"></i> Pricing</a></li>
+    <li><a class="nav-link" onclick="showPage('dashboard')"><i class="ri-dashboard-3-line"></i> My Ads <span class="badge" id="my-ads-badge" style="background:var(--primary);color:white;font-size:0.7rem;padding:0.1rem 0.45rem;border-radius:99px;margin-left:2px;">0</span></a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-icon btn" onclick="toggleTheme()" title="Toggle Theme" id="theme-btn"><i class="ri-moon-line" id="theme-icon"></i></button>
+    <button class="btn btn-primary" onclick="showPage('submit')">
+      <i class="ri-add-circle-line"></i> Post Your Ad
+    </button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════
+     PAGE 1: HOME / MARKETPLACE
+═══════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow"><i class="ri-rocket-line"></i> India's Fastest Growing Ad Platform</div>
+    <h1 class="hero-title">
+      Reach <span class="gradient-text">Millions of People</span><br>
+      Starting at Just ₹49
+    </h1>
+    <p class="hero-subtitle">
+      Post Video Ads, Poster Ads & Banner Ads instantly. Pay via Google Pay, PhonePe or Paytm — your ad goes live in under 5 minutes!
+    </p>
+    <div class="floating-ads-preview">
+      <div class="ad-type-badge">🎬 <span>Video Ad</span></div>
+      <div class="ad-type-badge">🖼️ <span>Poster Ad</span></div>
+      <div class="ad-type-badge">📣 <span>Banner Ad</span></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="showPage('submit')">
+        <i class="ri-add-circle-fill"></i> Post Your Ad Now
+      </button>
+      <button class="btn btn-ghost btn-lg" onclick="scrollToAds()">
+        <i class="ri-eye-line"></i> See Live Ads
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="counter-ads">12,400+</div>
+        <div class="stat-label">Ads Posted</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8.2 Lakh+</div>
+        <div class="stat-label">Monthly Views</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3 Types</div>
+        <div class="stat-label">Video / Poster / Banner</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹49</div>
+        <div class="stat-label">Starting Price</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+      <p class="section-sub">Post your ad in 3 simple steps — no technical skills needed</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num"><i class="ri-file-text-line"></i></div>
+          <h3>1. Fill Ad Details</h3>
+          <p>Enter your ad title, description, category, and upload your image or video. Takes less than 2 minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num"><i class="ri-price-tag-3-line"></i></div>
+          <h3>2. Choose a Plan</h3>
+          <p>Select Starter ₹49, Growth ₹149, or Pro ₹499 based on how many views and days you need.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num"><i class="ri-secure-payment-line"></i></div>
+          <h3>3. Pay via UPI</h3>
+          <p>Pay instantly via Google Pay, PhonePe, Paytm, or scan any UPI QR code. Your ad goes live immediately!</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num"><i class="ri-eye-line"></i></div>
+          <h3>4. Ad Goes Live!</h3>
+          <p>Your ad is displayed to thousands of visitors on AdSpot. Track views from your personal dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE ADS MARKETPLACE -->
+  <section class="section" id="ads-section">
+    <div class="container">
+      <h2 class="section-title">Live <span class="gradient-text">Ad Marketplace</span></h2>
+      <p class="section-sub">Real ads posted by businesses, individuals & brands — all visible to thousands of visitors daily</p>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" id="ads-filter-bar">
+        <button class="filter-pill active" onclick="filterAds('all', this)"><i class="ri-apps-2-line"></i> All Ads</button>
+        <button class="filter-pill" onclick="filterAds('video', this)"><i class="ri-video-line"></i> Video Ads</button>
+        <button class="filter-pill" onclick="filterAds('poster', this)"><i class="ri-image-line"></i> Poster Ads</button>
+        <button class="filter-pill" onclick="filterAds('banner', this)"><i class="ri-layout-2-line"></i> Banner Ads</button>
+        <button class="filter-pill" onclick="filterAds('Business', this)">💼 Business</button>
+        <button class="filter-pill" onclick="filterAds('Jobs', this)">👔 Jobs</button>
+        <button class="filter-pill" onclick="filterAds('Property', this)">🏠 Property</button>
+        <button class="filter-pill" onclick="filterAds('Services', this)">🔧 Services</button>
+        <button class="filter-pill" onclick="filterAds('Events', this)">🎉 Events</button>
+      </div>
+
+      <!-- Masonry Ad Grid -->
+      <div class="ads-masonry" id="ads-masonry-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="section" id="pricing-section">
+    <div class="container">
+      <h2 class="section-title">Simple, <span class="gradient-text">Honest Pricing</span></h2>
+      <p class="section-sub">No hidden charges. Pick a plan, pay once, your ad runs for the full duration.</p>
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="plan-icon">🟢</div>
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">₹49 <span>/ ad</span></div>
+          <div class="plan-desc">Best for individual sellers & small businesses</div>
+          <ul class="plan-features">
+            <li><i class="ri-check-line"></i> 1 Poster OR Banner Ad</li>
+            <li><i class="ri-check-line"></i> 7 Days Active</li>
+            <li><i class="ri-check-line"></i> Up to 500 Views</li>
+            <li><i class="ri-check-line"></i> Basic Category Listing</li>
+            <li><i class="ri-check-line"></i> Instant UPI Payment</li>
+          </ul>
+          <button class="btn btn-secondary btn-full" onclick="showPage('submit'); selectPkg('starter')">Get Started</button>
+        </div>
+        <!-- Growth (Featured) -->
+        <div class="pricing-card featured">
+          <div class="popular-tag">⭐ Most Popular</div>
+          <div class="plan-icon">🔵</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price" style="background:var(--grad-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">₹149 <span style="-webkit-text-fill-color:var(--text-muted);">/ ad</span></div>
+          <div class="plan-desc">For growing brands & local businesses</div>
+          <ul class="plan-features">
+            <li><i class="ri-check-line"></i> 3 Ads (Any Type)</li>
+            <li><i class="ri-check-line"></i> 21 Days Active</li>
+            <li><i class="ri-check-line"></i> Up to 5,000 Views</li>
+            <li><i class="ri-check-line"></i> ⭐ Featured Badge</li>
+            <li><i class="ri-check-line"></i> Priority Category Placement</li>
+            <li><i class="ri-check-line"></i> Video Ads Supported</li>
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="showPage('submit'); selectPkg('growth')">Choose Growth</button>
+        </div>
+        <!-- Pro -->
+        <div class="pricing-card">
+          <div class="plan-icon">🟣</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">₹499 <span>/ ad</span></div>
+          <div class="plan-desc">For brands who want maximum visibility</div>
+          <ul class="plan-features">
+            <li><i class="ri-check-line"></i> Video Ad + 5 Poster/Banner Ads</li>
+            <li><i class="ri-check-line"></i> 60 Days Active</li>
+            <li><i class="ri-check-line"></i> Unlimited Views</li>
+            <li><i class="ri-check-line"></i> 🏆 Top Placement — Shown First</li>
+            <li><i class="ri-check-line"></i> Priority Support (WhatsApp)</li>
+            <li><i class="ri-check-line"></i> Detailed Analytics Dashboard</li>
+          </ul>
+          <button class="btn btn-gold btn-full" onclick="showPage('submit'); selectPkg('pro')">Go Pro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What Our <span class="gradient-text">Advertisers Say</span></h2>
+      <p class="section-sub">Real results from real businesses across India</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Posted a poster ad for my restaurant at just ₹49. Got 12 new customers in the first week! Best ROI I've ever seen on any platform."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:var(--grad-1);">RS</div>
+            <div>
+              <div class="author-name">Ramesh Sharma</div>
+              <div class="author-role">Restaurant Owner, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"As a freelance designer, I posted a video ad for my services. The payment via PhonePe was instant and my ad was live in 2 minutes flat!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:var(--grad-2);">PK</div>
+            <div>
+              <div class="author-name">Priya Kulkarni</div>
+              <div class="author-role">Freelance Designer, Pune</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Sold my flat within 10 days of posting a Property banner ad on AdSpot. The Growth plan gave amazing visibility at just ₹149. Highly recommend!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:var(--grad-3);">AJ</div>
+            <div>
+              <div class="author-name">Arvind Joshi</div>
+              <div class="author-role">Real Estate Agent, Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════
+     PAGE 2: SUBMIT AD (3-Step Form)
+═══════════════════════════════ -->
+<div id="page-submit" class="page">
+  <div class="submit-page-wrapper">
+
+    <!-- Step Progress Indicator -->
+    <div class="step-progress">
+      <div class="step-dot active" id="step-dot-1">
+        1 <div class="step-label">Ad Details</div>
+      </div>
+      <div class="step-line" id="step-line-1"></div>
+      <div class="step-dot" id="step-dot-2">
+        2 <div class="step-label">Choose Plan</div>
+      </div>
+      <div class="step-line" id="step-line-2"></div>
+      <div class="step-dot" id="step-dot-3">
+        3 <div class="step-label">Pay & Publish</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: AD DETAILS -->
+    <div id="step-1-content">
+      <div class="form-section">
+        <div class="form-section-title"><i class="ri-edit-2-line"></i> Select Ad Type</div>
+        <div class="ad-type-selector">
+          <div class="ad-type-option">
+            <input type="radio" name="adType" id="type-poster" value="poster" checked onchange="updateAdTypeUI()">
+            <label for="type-poster" class="ad-type-label-card">
+              <div class="ad-type-icon">🖼️</div>
+              <div class="ad-type-name">Poster Ad</div>
+              <div class="ad-type-hint">JPG / PNG Image</div>
+            </label>
+          </div>
+          <div class="ad-type-option">
+            <input type="radio" name="adType" id="type-video" value="video" onchange="updateAdTypeUI()">
+            <label for="type-video" class="ad-type-label-card">
+              <div class="ad-type-icon">🎬</div>
+              <div class="ad-type-name">Video Ad</div>
+              <div class="ad-type-hint">MP4 / YouTube Link</div>
+            </label>
+          </div>
+          <div class="ad-type-option">
+            <input type="radio" name="adType" id="type-banner" value="banner" onchange="updateAdTypeUI()">
+            <label for="type-banner" class="ad-type-label-card">
+              <div class="ad-type-icon">📣</div>
+              <div class="ad-type-name">Banner Ad</div>
+              <div class="ad-type-hint">Wide Image / Text</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="ri-information-line"></i> Ad Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Ad Title *</label>
+            <input type="text" id="ad-title" class="form-control" placeholder="e.g. Best Pizza in Hyderabad!" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="ad-category" class="form-control">
+              <option value="">Select Category</option>
+              <option>Business</option><option>Jobs</option><option>Property</option>
+              <option>Services</option><option>Events</option><option>Products</option>
+              <option>Education</option><option>Food & Restaurants</option>
+              <option>Health & Beauty</option><option>Fashion & Clothing</option>
+              <option>Technology</option><option>Travel</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ad Description *</label>
+          <textarea id="ad-desc" class="form-control" rows="3" placeholder="Write a compelling ad description... (max 200 characters)" maxlength="200"></textarea>
+        </div>
+
+        <!-- Upload for Poster / Banner -->
+        <div id="image-upload-zone">
+          <label class="form-label">Upload Ad Image *</label>
+          <div class="upload-zone" id="upload-dropzone">
+            <input type="file" id="ad-image-input" accept="image/*" onchange="handleImageUpload(event)">
+            <div class="upload-icon"><i class="ri-image-add-line"></i></div>
+            <h4>Click to upload or drag & drop your image here</h4>
+            <p>JPG, PNG, WebP supported. Max size: 5MB</p>
+          </div>
+          <div class="upload-preview" id="image-preview">
+            <img id="preview-img" src="" alt="Preview">
+          </div>
+        </div>
+
+        <!-- YouTube Link for Video -->
+        <div id="video-link-zone" style="display:none;">
+          <label class="form-label">YouTube Video Link *</label>
+          <input type="url" id="ad-video-url" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.4rem;"><i class="ri-information-line"></i> Paste your YouTube video link. Your video will be embedded in the ad card.</p>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="ri-contacts-line"></i> Contact Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="ad-contact-name" class="form-control" placeholder="Your name or business name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp *</label>
+            <input type="tel" id="ad-contact-phone" class="form-control" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="ad-contact-email" class="form-control" placeholder="yourname@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Website / WhatsApp Link</label>
+            <input type="url" id="ad-contact-web" class="form-control" placeholder="https://wa.me/91...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">City / Location</label>
+          <input type="text" id="ad-city" class="form-control" placeholder="e.g. Hyderabad, Mumbai, Delhi">
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-lg" onclick="validateStep1()">
+          Next: Choose Plan <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: CHOOSE PACKAGE -->
+    <div id="step-2-content" style="display:none;">
+      <div class="form-section">
+        <div class="form-section-title"><i class="ri-price-tag-3-line"></i> Choose Your Advertising Plan</div>
+
+        <div class="pkg-grid" id="pkg-grid">
+          <div class="pkg-card" id="pkg-starter" onclick="selectPkg('starter')">
+            <div style="font-size:1.8rem;margin-bottom:0.5rem;">🟢</div>
+            <div style="font-weight:700;color:var(--text-muted);">Starter</div>
+            <div class="pkg-price-big" style="color:var(--emerald);">₹49</div>
+            <ul>
+              <li><i class="ri-check-line"></i> 1 Poster or Banner Ad</li>
+              <li><i class="ri-check-line"></i> 7 Days Active</li>
+              <li><i class="ri-check-line"></i> 500 Views Included</li>
+            </ul>
+          </div>
+          <div class="pkg-card featured-pkg" id="pkg-growth" onclick="selectPkg('growth')">
+            <div style="position:absolute;top:1rem;right:1rem;background:var(--grad-1);color:white;font-size:0.7rem;font-weight:800;padding:0.25rem 0.6rem;border-radius:99px;">POPULAR</div>
+            <div style="font-size:1.8rem;margin-bottom:0.5rem;">🔵</div>
+            <div style="font-weight:700;color:var(--text-muted);">Growth</div>
+            <div class="pkg-price-big" style="background:var(--grad-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">₹149</div>
+            <ul>
+              <li><i class="ri-check-line"></i> 3 Ads Any Type</li>
+              <li><i class="ri-check-line"></i> 21 Days Active</li>
+              <li><i class="ri-check-line"></i> 5,000 Views</li>
+              <li><i class="ri-check-line"></i> ⭐ Featured Badge</li>
+            </ul>
+          </div>
+          <div class="pkg-card" id="pkg-pro" onclick="selectPkg('pro')">
+            <div style="font-size:1.8rem;margin-bottom:0.5rem;">🟣</div>
+            <div style="font-weight:700;color:var(--text-muted);">Pro</div>
+            <div class="pkg-price-big" style="color:var(--accent);">₹499</div>
+            <ul>
+              <li><i class="ri-check-line"></i> Video + 5 Poster/Banner</li>
+              <li><i class="ri-check-line"></i> 60 Days Active</li>
+              <li><i class="ri-check-line"></i> Unlimited Views</li>
+              <li><i class="ri-check-line"></i> 🏆 Top Placement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="goToStep(1)"><i class="ri-arrow-left-line"></i> Back</button>
+        <button class="btn btn-primary btn-lg" onclick="validateStep2()">
+          Next: Payment <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PAYMENT -->
+    <div id="step-3-content" style="display:none;">
+      <div class="payment-section">
+        <div class="form-section-title" style="padding-bottom:0.75rem;border-bottom:1px solid var(--dark-border);margin-bottom:1.5rem;"><i class="ri-secure-payment-line"></i> Secure UPI Payment</div>
+
+        <!-- Payment Summary -->
+        <div class="payment-summary-box">
+          <div class="pay-row"><span>Ad Type</span><strong id="pay-ad-type">—</strong></div>
+          <div class="pay-row"><span>Plan Selected</span><strong id="pay-plan">—</strong></div>
+          <div class="pay-row"><span>Duration</span><strong id="pay-duration">—</strong></div>
+          <div class="pay-row total">
+            <span>Total Payable</span>
+            <strong id="pay-total" style="color:var(--primary);">₹0</strong>
+          </div>
+        </div>
+
+        <!-- ── RAZORPAY POWERED PAYMENT UI ── -->
+
+        <!-- Razorpay Primary Button -->
+        <button class="razorpay-pay-btn" id="rzp-pay-btn" onclick="openRazorpay()">
+          <div class="rzp-btn-inner">
+            <div class="rzp-logo-badge">💳</div>
+            <div>
+              <div class="rzp-btn-title">Pay Securely with Razorpay</div>
+              <div class="rzp-btn-sub">UPI • GPay • PhonePe • Paytm • Cards • Net Banking • EMI</div>
+            </div>
+            <div class="rzp-btn-amount" id="rzp-amount-badge">₹0</div>
+          </div>
+        </button>
+
+        <!-- Payment Method Icons Strip -->
+        <div class="payment-methods-strip">
+          <span class="pm-label">All Payment Modes Supported:</span>
+          <div class="pm-icons">
+            <div class="pm-chip">🔵 Google Pay</div>
+            <div class="pm-chip">🟣 PhonePe</div>
+            <div class="pm-chip">🔵 Paytm</div>
+            <div class="pm-chip">💳 Debit / Credit Card</div>
+            <div class="pm-chip">🏦 Net Banking</div>
+            <div class="pm-chip">📱 Any UPI App</div>
+            <div class="pm-chip">💰 EMI</div>
+          </div>
+        </div>
+
+        <!-- Razorpay Trust Badge -->
+        <div class="rzp-trust-box">
+          <div class="rzp-trust-item"><i class="ri-shield-check-fill" style="color:var(--emerald);"></i> 100% Secure Payments</div>
+          <div class="rzp-trust-item"><i class="ri-lock-fill" style="color:var(--sky);"></i> SSL Encrypted</div>
+          <div class="rzp-trust-item"><i class="ri-bank-line" style="color:var(--accent);"></i> RBI Compliant</div>
+          <div class="rzp-trust-item"><i class="ri-refund-2-line" style="color:var(--accent-2);"></i> Instant Refund</div>
+        </div>
+
+        <!-- Test Mode Notice -->
+        <div id="rzp-test-notice" class="rzp-test-notice">
+          <i class="ri-test-tube-line"></i>
+          <strong>Test Mode Active</strong> — Use card <code>4111 1111 1111 1111</code>, any future expiry &amp; CVV <code>123</code> to test.
+          Replace <code>RAZORPAY_KEY_ID</code> in <code>app.js</code> with your live key to go live.
+          For help, WhatsApp us at <strong>+91 82477 42964</strong>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;">
+        <button class="btn btn-ghost" onclick="goToStep(2)"><i class="ri-arrow-left-line"></i> Back</button>
+      </div>
+    </div>
+
+  </div><!-- /submit-page-wrapper -->
+</div>
+
+
+<!-- ═══════════════════════════════
+     PAGE 3: MY ADS DASHBOARD
+═══════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="container" style="padding-top:3rem;padding-bottom:4rem;">
+
+    <div class="dashboard-header">
+      <div>
+        <h1 style="font-size:2rem;font-weight:800;">My Ad <span class="gradient-text">Dashboard</span></h1>
+        <p style="color:var(--text-muted);">Manage your active ads, track views, and renew campaigns</p>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('submit')"><i class="ri-add-circle-line"></i> Post New Ad</button>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-row" id="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-card-num gradient-text" id="dash-total-ads">0</div>
+        <div class="stat-card-label">Total Ads Posted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" style="color:var(--emerald);" id="dash-live-ads">0</div>
+        <div class="stat-card-label">Currently Live</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" style="color:var(--accent);" id="dash-total-views">0</div>
+        <div class="stat-card-label">Total Views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" style="color:var(--sky);" id="dash-total-spent">₹0</div>
+        <div class="stat-card-label">Total Spent</div>
+      </div>
+    </div>
+
+    <!-- My Ads List -->
+    <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;">Your Submitted Ads</h3>
+    <div id="my-ads-list">
+      <!-- Populated by JS -->
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════
+     SUCCESS MODAL
+═══════════════════════════════ -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-card" style="text-align:center;">
+    <div class="success-icon">🎉</div>
+    <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:0.5rem;">Ad Published Successfully!</h2>
+    <p style="color:var(--text-muted);margin-bottom:1rem;">Your ad is now live and visible to thousands of visitors on AdSpot.</p>
+    <div class="ad-confirmation-id" id="confirm-ad-id">#AD-0000</div>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin:1rem 0;">Save this ID for future reference. You can manage your ad from the Dashboard.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <button class="btn btn-primary" onclick="closeModal(); showPage('home'); scrollToAds()">
+        <i class="ri-eye-line"></i> See My Live Ad
+      </button>
+      <button class="btn btn-secondary" onclick="closeModal(); showPage('dashboard')">
+        <i class="ri-dashboard-3-line"></i> Go to Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="cursor:default;margin-bottom:1rem;">
+        <div class="logo-icon">📢</div>
+        <div class="logo-text" style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:900;">Ad<span style="background:var(--grad-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Spot</span></div>
+      </div>
+      <p>India's simplest and most affordable self-serve ad platform. Post your ad in minutes via UPI payment.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="scrollToAds()">Browse Ads</a></li>
+        <li><a onclick="scrollToPricing()">Pricing Plans</a></li>
+        <li><a onclick="showPage('submit')">Post Your Ad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Categories</h5>
+      <ul>
+        <li><a href="#">Business Ads</a></li>
+        <li><a href="#">Jobs & Hiring</a></li>
+        <li><a href="#">Property</a></li>
+        <li><a href="#">Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">+91 82477 42964</a></li>
+        <li><a href="#">support@adspot.in</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AdSpot Technologies. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#" class="social-link"><i class="ri-instagram-line"></i></a>
+      <a href="#" class="social-link"><i class="ri-facebook-line"></i></a>
+      <a href="#" class="social-link"><i class="ri-twitter-x-line"></i></a>
+      <a href="#" class="social-link"><i class="ri-whatsapp-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
